@@ -26,3 +26,18 @@ clean = { cmd = "rm -rf src/docs src/.quarto", description = "Remove generated f
 # the configuration; $PIXI_PROJECT_ROOT supplies one wherever the task is run from.
 linkcheck = { cmd = "lychee --no-ignore --exclude-loopback --max-redirects 10 --root-dir $PIXI_PROJECT_ROOT/src/docs -v src/docs", depends-on = ["build"], description = "Check links in the rendered site via lychee" }
 linkcheck-except-429 = { cmd = "lychee --no-ignore --accept '100..=299, 429' --exclude-loopback --max-redirects 10 --root-dir $PIXI_PROJECT_ROOT/src/docs -v src/docs", depends-on = ["build"], description = "Check links via lychee, accepting 429 (too many requests). Primarily for CI." }
+
+# para.site's build of the site (its port from Quarto), in src/: `pixi run -e para para-build`
+[feature.para.dependencies]
+# the pandoc Quarto 1.11.9 runs, so that the two builds compare
+pandoc = "==3.10"
+python = ">=3.12"
+
+[feature.para.pypi-dependencies]
+pandoc-para = { version = "==0.4.0", extras = ["search"] }
+
+[feature.para.tasks]
+para-build = { cmd = "parasite -o output", cwd = "src", description = "Render the site in src/ with para.site to src/output/" }
+
+[environments]
+para = ["para"]

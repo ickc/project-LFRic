@@ -4,3 +4,5 @@
 /src/.quarto/
 /src/docs/
 **/*.quarto_ipynb
+/src/output/
+/src/.para/
