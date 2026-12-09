@@ -31,8 +31,8 @@ The architecture is based on:
 
 - [Modern Fortran, from the Ground Up](fortran/index.ipynb) — the language, rebuilt in dependency order for reading LFRic
 - [PSyclone, from the Ground Up](psyclone/index.ipynb) — PSyIR, the PSyKAl DSL, the "transmute" route, and PSyAD
-- [The Paper, Explained](paper-explained.qmd) — Adams et al. 2019, rebuilt from the ground up
-- [Formulation, from First Principles](formulation-explained.qmd)
+- [The Paper, Explained](paper-explained.md) — Adams et al. 2019, rebuilt from the ground up
+- [Formulation, from First Principles](formulation-explained.md)
 
 ## Key Links
 

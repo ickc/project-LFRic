@@ -1,8 +1,5 @@
 # pixi
 .pixi/
-# quarto
-/src/.quarto/
-/src/docs/
-**/*.quarto_ipynb
+# para.site: the built site and its record store
 /src/output/
 /src/.para/

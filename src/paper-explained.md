@@ -4,7 +4,7 @@ subtitle: "A personal note for the mathematically conversant but possibly rusty"
 author: "Claude Code"
 ---
 
-A companion to [Adams et al. (2019), arXiv:1809.07267](https://arxiv.org/abs/1809.07267) (source in [`submodules/arXiv-1809.07267/`](paper.qmd)). It is not a summary — the paper is short and you will read it. Instead it rebuilds the content from the ground up, in dependency order rather than the paper's order: mesh → function spaces → data model → time → solver → parallelism → compiler. Facts and numbers are from the paper unless marked *(gloss)*; the bridges into CMB data analysis, statistics, and JAX are mine. For term lookup, use the [glossary](glossary.qmd); a reading map back to the paper's sections is at the end.
+A companion to [Adams et al. (2019), arXiv:1809.07267](https://arxiv.org/abs/1809.07267) (source in [`submodules/arXiv-1809.07267/`](paper.md)). It is not a summary — the paper is short and you will read it. Instead it rebuilds the content from the ground up, in dependency order rather than the paper's order: mesh → function spaces → data model → time → solver → parallelism → compiler. Facts and numbers are from the paper unless marked *(gloss)*; the bridges into CMB data analysis, statistics, and JAX are mine. For term lookup, use the [glossary](glossary.md); a reading map back to the paper's sections is at the end.
 
 **The essence.** LFRic makes one design move, twice: *declare the structure explicitly, then derive the dangerous parts mechanically.* In the numerics, the declared structure is the de Rham complex of the governing equations — encode it in the finite element spaces and conservation laws hold by construction (§4). In the software, the declared structure is each kernel's data-dependence — encode it in metadata and a compiler generates the parallel code (§9). The first bet buys *scalability*, the second buys *performance portability*; the paper's title is exactly these two words.
 
@@ -73,7 +73,7 @@ $$
 \Pi^{\frac{1-\kappa}{\kappa}} = \frac{R}{p_0}\,\rho\,\theta .
 $$
 
-The state is $\mathbf{x} = (\mathbf{u}, \theta, \rho, \Pi)$: wind, potential temperature, density, Exner pressure, with $\kappa = R/c_p \approx 2/7$. This section reads the equations at systems level; for a ground-up derivation of all four from Newton's second law, the first law of thermodynamics, and a rotating frame — including what $\theta$ and $\Pi$ actually *are* — see the companion note [Formulation, from First Principles](formulation-explained.qmd). Three reading notes:
+The state is $\mathbf{x} = (\mathbf{u}, \theta, \rho, \Pi)$: wind, potential temperature, density, Exner pressure, with $\kappa = R/c_p \approx 2/7$. This section reads the equations at systems level; for a ground-up derivation of all four from Newton's second law, the first law of thermodynamics, and a rotating frame — including what $\theta$ and $\Pi$ actually *are* — see the companion note [Formulation, from First Principles](formulation-explained.md). Three reading notes:
 
 - The momentum equation is in **vector-invariant form**[^vecinv]: the advection term is rewritten so that the rotation enters only through the *total* vorticity $2\boldsymbol{\Omega} + \nabla\times\mathbf{u}$ — Coriolis is not a separate force, just the planetary share of the vorticity. This is also why vorticity gets its own function space in §4.
 - The thermodynamic pair $(\theta, \Pi)$ replaces $(T, p)$. $\theta = T(p_0/p)^{\kappa}$ is the temperature after adiabatic compression to reference pressure — an entropy label ($s = c_p\ln\theta + \text{const}$), hence *materially conserved*: its equation is pure advection. And the pressure-gradient force becomes exactly $\rho^{-1}\nabla p = c_p\theta\nabla\Pi$[^pgf] — bilinear in the state, which is precisely what the linearisation in §6 wants.
@@ -99,7 +99,7 @@ $$
 0 \to H^1 \xrightarrow{\ \nabla\ } H(\mathrm{curl}) \xrightarrow{\ \nabla\times\ } H(\mathrm{div}) \xrightarrow{\ \nabla\cdot\ } L^2 \to 0,
 $$
 
-and Stokes' theorem pairs $k$-forms with $k$-dimensional mesh objects. So represent each field by its natural integrals: point values at **vertices** (0-forms), circulations along **edges** (1-forms), fluxes through **faces** (2-forms), masses in **volumes** (3-forms). **Compatible (mimetic) finite elements** choose one polynomial space per slot — at order $p$: $Q_{p+1},\ N_p,\ RT_p,\ Q_p^D$, known in the code (and this wiki's [glossary](glossary.qmd)) as $\mathbb{W}_0\ldots\mathbb{W}_3$ — such that each operator maps one space *exactly into the next*[^feec]. Then $\nabla\times\nabla = 0$ and $\nabla\cdot\nabla\times = 0$ hold **exactly** in the discretisation (boundary-of-boundary, not approximation), spurious pressure/vorticity modes are excluded by construction[^infsup], and discrete integration by parts $\langle\sigma, \nabla\cdot\mathbf{v}\rangle = -\langle\nabla\sigma, \mathbf{v}\rangle + \text{b.c.}$ gives energy-consistent adjointness between gradient and divergence.
+and Stokes' theorem pairs $k$-forms with $k$-dimensional mesh objects. So represent each field by its natural integrals: point values at **vertices** (0-forms), circulations along **edges** (1-forms), fluxes through **faces** (2-forms), masses in **volumes** (3-forms). **Compatible (mimetic) finite elements** choose one polynomial space per slot — at order $p$: $Q_{p+1},\ N_p,\ RT_p,\ Q_p^D$, known in the code (and this wiki's [glossary](glossary.md)) as $\mathbb{W}_0\ldots\mathbb{W}_3$ — such that each operator maps one space *exactly into the next*[^feec]. Then $\nabla\times\nabla = 0$ and $\nabla\cdot\nabla\times = 0$ hold **exactly** in the discretisation (boundary-of-boundary, not approximation), spurious pressure/vorticity modes are excluded by construction[^infsup], and discrete integration by parts $\langle\sigma, \nabla\cdot\mathbf{v}\rangle = -\langle\nabla\sigma, \mathbf{v}\rangle + \text{b.c.}$ gives energy-consistent adjointness between gradient and divergence.
 
 **Placement of the state** (lowest order $p=0$ in practice; the paper's Fig. 2):
 
@@ -274,12 +274,12 @@ And the result that actually proves the thesis sits quietly in the conclusions: 
 *(Orientation, not paper content — sourced from the submodules in this wiki and public Met Office material.)*
 
 - **The numerics matured as planned.** The GungHo formulation papers came out (Melvin et al. 2019, Cartesian; Melvin et al. 2024, spherical), and the tensor-product multigrid of §7 is the production preconditioner (Maynard, Melvin & Müller 2020) — today's training configurations run `l_multigrid=.true.` as a matter of course.
-- **The code split in two**: [`lfric_core`](lfric-core.qmd) (infrastructure: mesh, fields, halo machinery, XIOS) and [`lfric_apps`](lfric-apps.qmd) (science: GungHo, physics, the full atmosphere model), both public on GitHub since the Met Office's 2024 move from internal SVN/Trac.
+- **The code split in two**: [`lfric_core`](lfric-core.md) (infrastructure: mesh, fields, halo machinery, XIOS) and [`lfric_apps`](lfric-apps.md) (science: GungHo, physics, the full atmosphere model), both public on GitHub since the Met Office's 2024 move from internal SVN/Trac.
 - **Names shifted**: the LFRic-based atmosphere model is delivered under the **Momentum®** partnership branding (the model this wiki orbits). "LFRic" increasingly means the infrastructure.
 - **PSyclone outgrew LFRic**: on PyPI, with the OpenACC/OpenMP-offload GPU path the paper promised, adopted beyond the Met Office (notably transforming NEMO ocean code), and sprouting PSyAD for adjoint generation (§1's assimilation story).
 - **Phase 3 moved right**, in the time-honoured way: the UM is still operational in 2026, with LFRic-Atmosphere in trial configurations. The 2018 paper's "mid-2020s" replacement is now late-decade.
 
-For going deeper, in this wiki: [LFRic core docs](lfric-core.qmd), [training materials](training.qmd) (hands-on with exactly the kernels/invokes of §9), and the [glossary](glossary.qmd).
+For going deeper, in this wiki: [LFRic core docs](lfric-core.md), [training materials](training.md) (hands-on with exactly the kernels/invokes of §9), and the [glossary](glossary.md).
 
 ---
 
