@@ -20,7 +20,7 @@ jupyter:
     name: pixi-kernel-python3
 ---
 
-This is not a Fortran reference and not a "learn X in Y minutes". It is a rebuild of the language in dependency order, aimed at one job: **reading** the Fortran in [`lfric_core`](../lfric-core.qmd) and [`lfric_apps`](../lfric-apps.qmd) without friction, and writing enough of it to contribute. Every section either explains a mechanism or builds a bridge from something already familiar — NumPy, Numba, JAX, C, a little C++, a year of Julia.
+This is not a Fortran reference and not a "learn X in Y minutes". It is a rebuild of the language in dependency order, aimed at one job: **reading** the Fortran in [`lfric_core`](../lfric-core.md) and [`lfric_apps`](../lfric-apps.md) without friction, and writing enough of it to contribute. Every section either explains a mechanism or builds a bridge from something already familiar — NumPy, Numba, JAX, C, a little C++, a year of Julia.
 
 Two consequences of that aim. First, the order is not a textbook's: arrays come before procedures, because in Fortran the array *is* the type system's opinion and everything else bends around it. Second, features get weight in proportion to how often they appear in LFRic, not how interesting they are — so derived-type polymorphism gets a long section and `equivalence` gets a footnote.[^legacy]
 
@@ -2091,4 +2091,4 @@ end do
 
 **LFRic-specific.** The [Core documentation](https://metoffice.github.io/lfric_core/) (its source is in `documentation/source/` in the submodule, so you can grep it), the [PSyclone LFRic API reference](https://psyclone.readthedocs.io/), the [Working Practices](https://metoffice.github.io/simulation-systems/), and the [simulation-systems discussions](https://github.com/MetOffice/simulation-systems/discussions/categories/lfric) where the maintainers answer questions.
 
-**In this repository.** [The LFRic paper, from the ground up](../paper-explained.qmd) covers the numerics and the software architecture at the level of ideas; [Formulation, from first principles](../formulation-explained.qmd) derives the equations; the [glossary](../glossary.qmd) is for term lookup. This page is their code-level companion.
+**In this repository.** [The LFRic paper, from the ground up](../paper-explained.md) covers the numerics and the software architecture at the level of ideas; [Formulation, from first principles](../formulation-explained.md) derives the equations; the [glossary](../glossary.md) is for term lookup. This page is their code-level companion.

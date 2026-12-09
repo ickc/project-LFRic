@@ -6,38 +6,25 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
 
 [dependencies]
-quarto = ">=1.11.9,<2"
+# the pandoc para.site's build is checked with (Quarto 1.11.9's, the site's port from it)
+pandoc = "==3.10"
 lychee = "*"
-# paragraphic, the post graph (the template's README, "The post graph")
+# paragraphic, the post graph (paragraphic.toml)
 python = ">=3.12"
-beautifulsoup4 = "*"
-pyyaml = "*"
 
 [pypi-dependencies]
-paragraphic = { version = ">=0.2.1,<0.3", extras = ["quarto"] }
+pandoc-para = { version = "==0.4.0", extras = ["search"] }
+paragraphic = ">=0.2.1,<0.3"
 
 [tasks]
-build = { cmd = "quarto render src", description = "Render the Quarto project" }
-preview = { cmd = "bash -c 'exec quarto preview src ${QUARTO_ARGS---no-serve --no-browser --no-navigate}'", description = "Re-render what you save into the output directory; QUARTO_ARGS (default: --no-serve --no-browser --no-navigate) replaces the flags, empty for quarto's own server" }
-clean = { cmd = "rm -rf src/docs src/.quarto", description = "Remove generated files (Quarto output and cache)" }
+build = { cmd = "parasite", cwd = "src", description = "Build the site with para.site into src/output/ (only what changed; --full for everything)" }
+preview = { cmd = "parasite --watch '**/*.md'", cwd = "src", description = "Rebuild what you save into src/output/, serving nothing (for when it is already served)" }
+serve = { cmd = "parasite --serve --watch '**/*.md'", cwd = "src", description = "Rebuild what you save and serve src/output/ on localhost:5500, reloading the page" }
+clean = { cmd = "rm -rf src/output src/.para", description = "Remove the built site and para.site's record store" }
 
-# --root-dir resolves the root-relative links Quarto writes into 404.html. It has
+# --root-dir resolves the root-relative links of 404.html. It has
 # to be an absolute path, so it cannot live in lychee.toml alongside the rest of
 # the configuration; $PIXI_PROJECT_ROOT supplies one wherever the task is run from.
-linkcheck = { cmd = "lychee --no-ignore --exclude-loopback --max-redirects 10 --root-dir $PIXI_PROJECT_ROOT/src/docs -v src/docs", depends-on = ["build"], description = "Check links in the rendered site via lychee" }
-linkcheck-except-429 = { cmd = "lychee --no-ignore --accept '100..=299, 429' --exclude-loopback --max-redirects 10 --root-dir $PIXI_PROJECT_ROOT/src/docs -v src/docs", depends-on = ["build"], description = "Check links via lychee, accepting 429 (too many requests). Primarily for CI." }
+linkcheck = { cmd = "lychee --no-ignore --exclude-loopback --max-redirects 10 --root-dir $PIXI_PROJECT_ROOT/src/output -v src/output", depends-on = ["build"], description = "Check links in the rendered site via lychee" }
+linkcheck-except-429 = { cmd = "lychee --no-ignore --accept '100..=299, 429' --exclude-loopback --max-redirects 10 --root-dir $PIXI_PROJECT_ROOT/src/output -v src/output", depends-on = ["build"], description = "Check links via lychee, accepting 429 (too many requests). Primarily for CI." }
 
-# para.site's build of the site (its port from Quarto), in src/: `pixi run -e para para-build`
-[feature.para.dependencies]
-# the pandoc Quarto 1.11.9 runs, so that the two builds compare
-pandoc = "==3.10"
-python = ">=3.12"
-
-[feature.para.pypi-dependencies]
-pandoc-para = { version = "==0.4.0", extras = ["search"] }
-
-[feature.para.tasks]
-para-build = { cmd = "parasite -o output", cwd = "src", description = "Render the site in src/ with para.site to src/output/" }
-
-[environments]
-para = ["para"]

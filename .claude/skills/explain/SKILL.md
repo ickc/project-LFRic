@@ -37,4 +37,4 @@ Math + Physics bachelor, Physics PhD in CMB data analysis. Fluent (possibly rust
 ## Style references
 
 - `tokenization_notes.md` and `adamw_notes.md`, in the user's notes repo outside this project — the canonical examples.
-- `src/paper-explained.qmd` in this repo — a full paper companion in this style.
+- `src/paper-explained.md` in this repo — a full paper companion in this style.

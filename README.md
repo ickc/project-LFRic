@@ -3,14 +3,14 @@
 A personal wiki and workspace for LFRic RSE work in collaboration with the Met
 Office, published at <https://lfric.kolen.dev>.
 
-The site is a [Quarto](https://quarto.org) website built from `src/`, with
+The site is built from `src/` by [para.site](https://github.com/ickc/parasite) (`src/parasite.toml`), with
 [pixi](https://pixi.sh) providing the toolchain, and deployed to
 [Cloudflare Pages](https://pages.cloudflare.com) by GitHub Actions.
 
 ```bash
 git submodule update --init --recursive   # only needed to re-run the notebooks
-QUARTO_ARGS= pixi run preview             # live preview, with quarto's own server
-pixi run build                            # render src/ into src/docs/
+pixi run serve                            # live preview at http://localhost:5500/
+pixi run build                            # build src/ into src/output/
 pixi run linkcheck                        # build, then check every link
 ```
 

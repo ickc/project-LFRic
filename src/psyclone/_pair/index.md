@@ -19,7 +19,7 @@ jupyter:
     name: pixi-kernel-python3
 ---
 
-The [Fortran note](../fortran/index.ipynb) ended with a hand-written PSy layer and the claim that PSyclone is "a tracing JIT that rewrites source ahead of time". This note cashes that claim. It is a rebuild of PSyclone in dependency order, aimed at two jobs: **reading** the generated Fortran in an LFRic build tree without treating it as magic, and **writing** the optimisation scripts that produce it — which is what a performance ticket against [`lfric_apps`](../lfric-apps.qmd) actually consists of.
+The [Fortran note](../fortran/index.ipynb) ended with a hand-written PSy layer and the claim that PSyclone is "a tracing JIT that rewrites source ahead of time". This note cashes that claim. It is a rebuild of PSyclone in dependency order, aimed at two jobs: **reading** the generated Fortran in an LFRic build tree without treating it as magic, and **writing** the optimisation scripts that produce it — which is what a performance ticket against [`lfric_apps`](../lfric-apps.md) actually consists of.
 
 The order is deliberate. PSyclone is usually taught from its DSL, because that is the historical entry point; here the DSL comes *fourth*, after the intermediate representation it is built on. That is the right order for someone who already knows what an IR and a compiler pass are, and it is also the order in which the tool now factors: PSyIR is the substrate, and the LFRic DSL is one client of it.
 
