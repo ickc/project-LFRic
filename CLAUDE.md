@@ -4,7 +4,7 @@ Personal wiki and workspace for LFRic RSE work in collaboration with the Met Off
 
 ## What This Repo Is
 
-A website (built by para.site) + submodule collection serving as a personal knowledge base around LFRic. The site is built to `src/output/` and can be served locally or published to Cloudflare Pages.
+A website (built by para) + submodule collection serving as a personal knowledge base around LFRic. The site is built to `src/output/` and can be served locally or published to Cloudflare Pages.
 
 ## Submodules (`submodules/`)
 
@@ -30,26 +30,23 @@ After cloning: `git submodule update --init --recursive`
 
 ## Building the Website
 
-The source lives in `src/`, built by [para.site](https://github.com/ickc/parasite) (`src/parasite.toml`) into `src/output/`, only what changed. Uses [pixi](https://pixi.sh) for environment management:
+The source lives in `src/`, built by [para](https://github.com/ickc/parasite-rs) (`src/parasite.toml`) into `src/output/`, only what changed. Uses [pixi](https://pixi.sh) for environment management:
 
 ```bash
-pixi run preview                # rebuild on save into src/output/, serving nothing
-pixi run serve                  # the same, served at http://localhost:5500/ with live reload
-pixi run build                  # build src/ into src/output/
+pixi run para-install           # once per machine: para into ~/.local/opt/para (again to update)
+pixi run build                  # build src/ into src/output/ (para serves nothing yet)
+pixi run check                  # every built page well-formed XHTML
 pixi run linkcheck              # build, then check every link with lychee
 pixi run linkcheck-except-429   # same, tolerating rate-limit responses; this is what CI runs
-pixi run clean                  # remove src/output/ and src/.para/
 ```
 
-### Shared configuration
+### Theme
 
-The site was built with Quarto until December 2026, and para.site's quarto theme
-builds the same pages. `src/shared.scss`, `src/_mobile-toc.html`,
-`src/_paragraphic.html` and `src/graph.md` came from
-[ickc/quarto-template](https://github.com/ickc/quarto-template) and are this site's
-own now. Its settings (title, navbar, `url`, …) are in `src/parasite.toml`, its own
-styles in `src/custom.scss`; the two `.scss` files are the source of the compiled
-Bootstrap themes in `src/_para/site_libs/`.
+The site was built with Quarto, then the Python para.site, until December 2026;
+para builds it on its own theme, with no styles of the site's. `src/graph.md` is
+the graph's page (`[graph] page`): para places the graph after its words.
+Notebooks are read as stored (never run), each Markdown cell alone: a footnote
+must be defined in the cell that cites it.
 
 ### Deployment
 
@@ -61,8 +58,10 @@ Cloudflare.
 
 `.github/workflows/ci.yml` does the whole thing:
 
-1. **build** — `pixi run build`, then `pixi run linkcheck-except-429`, then
-   uploads `src/output/` as an artifact.
+1. **build** — `pixi run para-install`, `para trust src` (the Fortran
+   notebook's Lua filter runs only in a trusted site), `pixi run build`, then
+   `pixi run linkcheck-except-429`, then uploads `src/output/` as an artifact.
+   para's build cache is kept between runs.
 2. **deploy** — downloads that artifact and hands it to
    `wrangler pages deploy src/output --project-name=lfric-kolen-dev --branch=<ref>`.
 
@@ -114,7 +113,7 @@ build handles the rest.
 
 The Fortran tutorial page is its own pixi workspace inside the site's tree, because it needs a compiler and a notebook stack that the site build must not depend on.
 
-- `_pair/index.md` is the source to edit; `index.ipynb` is generated from it by jupytext and is **committed with its outputs**, because the site renders a notebook from its stored outputs and never executes it (as Quarto did not). So `pixi run build` at the repo root still needs nothing but para.site.
+- `_pair/index.md` is the source to edit; `index.ipynb` is generated from it by jupytext and is **committed with its outputs**, because the site renders a notebook from its stored outputs and never executes it (as Quarto did not). So `pixi run build` at the repo root still needs nothing but para.
 - `pixi run execute` (inside `src/fortran/`) syncs the pair in, re-runs the notebook, strips execution timestamps via `python -m fortran_tour.nbclean`, and syncs back. Run it after editing `_pair/index.md`.
 - The environment holds no Jupyter frontend. The notebook is opened from a JupyterLab installed elsewhere via [`pixi-kernel`](https://github.com/renan-r-santos/pixi-kernel), hence the recorded kernelspec `pixi-kernel-python3`; `pixi run execute` overrides it with `python3`, which is what `ipykernel` registers inside the environment.
 - Fortran cells use a `%%fortran` magic (`src/fortran_tour/magic.py`) that drives gfortran — a small build system, not a REPL. LFortran's Jupyter kernel was evaluated and rejected; see §0 of the page.

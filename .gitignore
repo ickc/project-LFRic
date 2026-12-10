@@ -1,5 +1,4 @@
 # pixi
 .pixi/
-# para.site: the built site and its record store
+# the built site
 /src/output/
-/src/.para/

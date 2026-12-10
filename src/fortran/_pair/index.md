@@ -576,6 +576,8 @@ end subroutine
 
 **Explicit shape** passes a bare address. The callee assumes the elements are contiguous in the declared shape; the caller is responsible for making that true, and the compiler will silently insert a **copy-in/copy-out** temporary if the actual argument is a non-contiguous slice.
 
+[^dope]: Historically called a *dope vector* — 1960s compiler jargon for the metadata that "dopes out" where an element lives. Fortran 2018 standardised its layout as `CFI_cdesc_t` in `ISO_Fortran_binding.h`, so C can now construct one; before that, passing an assumed-shape array to C was compiler-specific.
+
 ```python
 %%fortran --flags "-fcheck=array-temps"
 module shapes_mod
@@ -621,8 +623,6 @@ The `contiguous` attribute (Fortran 2008) is the middle road — an assumed-shap
 ```fortran
 real, intent(in), contiguous :: x(:)     ! descriptor, but guaranteed unit stride
 ```
-
-[^dope]: Historically called a *dope vector* — 1960s compiler jargon for the metadata that "dopes out" where an element lives. Fortran 2018 standardised its layout as `CFI_cdesc_t` in `ISO_Fortran_binding.h`, so C can now construct one; before that, passing an assumed-shape array to C was compiler-specific.
 
 ### 4.9 Allocatable and automatic arrays
 
@@ -773,6 +773,8 @@ end interface
 
 Fortran has no generics.[^f2023] What it has is the ability to give several distinct procedures one name, resolved at compile time by argument type, kind and rank.
 
+[^f2023]: Fortran 2023 adds templates (generic programming with `template`/`instantiate`). As of 2026 no production compiler implements them, and LFRic will not be able to use them for years. Treat them as a rumour.
+
 ```python
 %%fortran
 module norm_mod
@@ -818,8 +820,6 @@ print '("double: ",ES23.16)', norm2sq(b)
 This is `functools.singledispatch`, resolved statically, and it is exactly what LFRic's `matrix_vector_kernel_mod` does — one `interface matrix_vector_code` over `matrix_vector_code_r_single` and `matrix_vector_code_r_double`, with the two bodies character-for-character identical apart from the kind. The duplication is real, and LFRic's answer to it is §6.10.
 
 The resolution rules are worth one sentence: candidates must be distinguishable by the type, kind and rank of their non-optional arguments alone. Not by return type, not by value, not by intent. If two specifics could match the same call, it is a compile error rather than an ambiguity resolved by ordering.
-
-[^f2023]: Fortran 2023 adds templates (generic programming with `template`/`instantiate`). As of 2026 no production compiler implements them, and LFRic will not be able to use them for years. Treat them as a rumour.
 
 ### 5.5 Procedure pointers
 
