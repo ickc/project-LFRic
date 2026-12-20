@@ -6,7 +6,7 @@ title = "LFRic Wiki"
 description = "Personal wiki for LFRic RSE work with Met Office"
 url = "https://lfric.kolen.dev/"
 lang = "en-US"
-theme = "para"
+theme = "ink"
 sitemap = true
 # mermaid's script, for ticket-813's diagram
 header-includes = """<script type="module">//<![CDATA[
@@ -51,6 +51,8 @@ text = "Home"
 [[nav]]
 href = "graph.md"
 text = "Graph"
+icon = "graph"
+label = true
 [[nav]]
 text = "Resources"
 menu = [
@@ -75,6 +77,7 @@ text = "Glossary"
 [[nav]]
 href = "https://github.com/ickc/project-LFRic"
 text = "GitHub"
+icon = "github"
 
 # every page a node, coloured by its top directory; graph.md is the graph's
 # page, para placing the viewer after its words
