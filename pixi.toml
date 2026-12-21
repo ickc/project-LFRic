@@ -7,6 +7,9 @@ platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
 
 [dependencies]
 lychee = "*"
+# para's AVIF copies of the site's images (libavif, encoding with libaom)
+libavif = "*"
+aom = "*"
 
 [tasks]
 para-install = { cmd = "curl -fsSL https://raw.githubusercontent.com/ickc/parasite-rs/main/scripts/install | sh -s -- $HOME/.local/opt/para", description = "Install or update para in ~/.local/opt/para (shared by every site on this machine)" }
