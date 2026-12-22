@@ -3,7 +3,7 @@
 A personal wiki and workspace for LFRic RSE work in collaboration with the Met
 Office, published at <https://lfric.kolen.dev>.
 
-The site is built from `src/` by [para](https://github.com/ickc/parasite-rs) (`src/parasite.toml`), with
+The site is built from `src/` by [para](https://github.com/ickc/parasite) (`src/parasite.toml`), with
 [pixi](https://pixi.sh) providing the toolchain, and deployed to
 [Cloudflare Pages](https://pages.cloudflare.com) by GitHub Actions.
 

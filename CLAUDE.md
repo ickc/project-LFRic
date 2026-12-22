@@ -30,7 +30,7 @@ After cloning: `git submodule update --init --recursive`
 
 ## Building the Website
 
-The source lives in `src/`, built by [para](https://github.com/ickc/parasite-rs) (`src/parasite.toml`) into `src/output/`, only what changed. Uses [pixi](https://pixi.sh) for environment management:
+The source lives in `src/`, built by [para](https://github.com/ickc/parasite) (`src/parasite.toml`) into `src/output/`, only what changed. Uses [pixi](https://pixi.sh) for environment management:
 
 ```bash
 pixi run para-install           # once per machine: para into ~/.local/opt/para (again to update)
