@@ -49,11 +49,6 @@ file = "{stem}.html"
 href = "index.md"
 text = "Home"
 [[nav]]
-href = "graph.md"
-text = "Graph"
-icon = "graph"
-label = true
-[[nav]]
 text = "Resources"
 menu = [
     { href = "lfric-core.md", text = "LFRic Core" },
